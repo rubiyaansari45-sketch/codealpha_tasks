@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Black & White Flashcard Quiz App</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    overflow:hidden;
+    color:white;
+}
+
+.container{
+    width:500px;
+    background:#111;
+    border:2px solid white;
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,255,255,0.2);
+    animation:fadeIn 1s ease;
+    position:relative;
+}
+
+h1{
+    margin-bottom:25px;
+    font-size:34px;
+    color:white;
+    letter-spacing:2px;
+}
+
+.flashcard{
+    background:white;
+    color:black;
+    border-radius:20px;
+    padding:40px 25px;
+    min-height:240px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    transition:0.5s;
+    animation:slide 0.5s ease;
+    box-shadow:0 0 15px rgba(255,255,255,0.3);
+}
+
+#question{
+    font-size:26px;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+#answer{
+    font-size:20px;
+    display:none;
+    color:#333;
+}
+
+.controls{
+    margin-top:25px;
+}
+
+button{
+    padding:12px 20px;
+    margin:8px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.show{
+    background:white;
+    color:black;
+}
+
+.prev{
+    background:#222;
+    color:white;
+    border:1px solid white;
+}
+
+.next{
+    background:white;
+    color:black;
+}
+
+.add{
+    background:#444;
+    color:white;
+    border:1px solid white;
+}
+
+.edit{
+    background:white;
+    color:black;
+}
+
+.delete{
+    background:#000;
+    color:white;
+    border:1px solid white;
+}
+
+.inputs{
+    margin-top:25px;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    margin:10px;
+    border-radius:10px;
+    border:1px solid white;
+    background:#1b1b1b;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+input::placeholder{
+    color:#bbb;
+}
+
+.glow1,
+.glow2{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    animation:float 6s infinite ease-in-out;
+}
+
+.glow1{
+    width:180px;
+    height:180px;
+    top:-50px;
+    left:-50px;
+}
+
+.glow2{
+    width:140px;
+    height:140px;
+    bottom:-40px;
+    right:-40px;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes slide{
+
+    from{
+        opacity:0;
+        transform:translateX(-20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(15px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="glow1"></div>
+    <div class="glow2"></div>
+
+    <h1>🖤 Flashcard Quiz</h1>
+
+    <div class="flashcard">
+
+        <h2 id="question"></h2>
+
+        <p id="answer"></p>
+
+    </div>
+
+    <div class="controls">
+
+        <button class="show"
+        onclick="showAnswer()">
+        👀 Show Answer
+        </button>
+
+        <button class="prev"
+        onclick="previousCard()">
+        ⬅ Previous
+        </button>
+
+        <button class="next"
+        onclick="nextCard()">
+        Next ➡
+        </button>
+
+    </div>
+
+    <div class="inputs">
+
+        <input type="text"
+        id="newQuestion"
+        placeholder="Enter Question">
+
+        <input type="text"
+        id="newAnswer"
+        placeholder="Enter Answer">
+
+    </div>
+
+    <div class="controls">
+
+        <button class="add"
+        onclick="addCard()">
+        ➕ Add
+        </button>
+
+        <button class="edit"
+        onclick="editCard()">
+        ✏ Edit
+        </button>
+
+        <button class="delete"
+        onclick="deleteCard()">
+        🗑 Delete
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const flashcards = [
+
+{
+question:"What does HTML stand for?",
+answer:"HyperText Markup Language"
+},
+
+{
+question:"What is CSS used for?",
+answer:"CSS is used for styling web pages."
+},
+
+{
+question:"What is JavaScript?",
+answer:"JavaScript adds interactivity to websites."
+}
+
+];
+
+let currentCard = 0;
+
+function displayCard(){
+
+    document.getElementById("question").innerText =
+    flashcards[currentCard].question;
+
+    document.getElementById("answer").innerText =
+    flashcards[currentCard].answer;
+
+    document.getElementById("answer").style.display =
+    "none";
+}
+
+function showAnswer(){
+
+    document.getElementById("answer").style.display =
+    "block";
+}
+
+function nextCard(){
+
+    currentCard++;
+
+    if(currentCard >= flashcards.length){
+        currentCard = 0;
+    }
+
+    displayCard();
+}
+
+function previousCard(){
+
+    currentCard--;
+
+    if(currentCard < 0){
+        currentCard = flashcards.length - 1;
+    }
+
+    displayCard();
+}
+
+function addCard(){
+
+    let question =
+    document.getElementById("newQuestion").value;
+
+    let answer =
+    document.getElementById("newAnswer").value;
+
+    if(question && answer){
+
+        flashcards.push({
+            question:question,
+            answer:answer
+        });
+
+        document.getElementById("newQuestion").value = "";
+        document.getElementById("newAnswer").value = "";
+
+        alert("Flashcard Added!");
+    }
+}
+
+function editCard(){
+
+    let question =
+    document.getElementById("newQuestion").value;
+
+    let answer =
+    document.getElementById("newAnswer").value;
+
+    if(question && answer){
+
+        flashcards[currentCard] = {
+            question:question,
+            answer:answer
+        };
+
+        displayCard();
+
+        alert("Flashcard Updated!");
+    }
+}
+
+function deleteCard(){
+
+    if(flashcards.length > 1){
+
+        flashcards.splice(currentCard,1);
+
+        if(currentCard > 0){
+            currentCard--;
+        }
+
+        displayCard();
+
+        alert("Flashcard Deleted!");
+    }
+
+    else{
+        alert("At least one flashcard is required.");
+    }
+}
+
+displayCard();
+
+</script>
+
+</body>
+</html>

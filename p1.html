@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Advanced Mood Quote Generator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#4e54c8,#8f94fb);
+}
+
+.container{
+    width:550px;
+    padding:35px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    text-align:center;
+    color:white;
+    animation:fadeIn 1s ease;
+}
+
+h1{
+    font-size:34px;
+    margin-bottom:25px;
+}
+
+.quote-box{
+    min-height:220px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+#quote{
+    font-size:26px;
+    line-height:1.7;
+    margin-bottom:20px;
+    animation:slide 0.5s ease;
+}
+
+#author{
+    font-size:18px;
+    color:#ffe082;
+    font-weight:bold;
+}
+
+.mood-buttons{
+    margin-top:20px;
+}
+
+.mood-buttons button{
+    padding:12px 18px;
+    margin:8px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.mood-buttons button:hover{
+    transform:scale(1.08);
+}
+
+.happy{
+    background:#FFD54F;
+    color:black;
+}
+
+.sad{
+    background:#64B5F6;
+    color:white;
+}
+
+.motivational{
+    background:#66BB6A;
+    color:white;
+}
+
+.love{
+    background:#EC407A;
+    color:white;
+}
+
+.random{
+    background:white;
+    color:#5e35b1;
+}
+
+.controls{
+    margin-top:25px;
+}
+
+.controls button{
+    padding:12px 22px;
+    margin:10px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.controls button:hover{
+    transform:scale(1.1);
+}
+
+.prev{
+    background:#ffb74d;
+}
+
+.next{
+    background:#81c784;
+}
+
+.copy{
+    background:#4fc3f7;
+    color:white;
+}
+
+.share{
+    background:#1DA1F2;
+    color:white;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.1);
+    animation:float 7s infinite ease-in-out;
+}
+
+.circle1{
+    width:180px;
+    height:180px;
+    top:-50px;
+    left:-50px;
+}
+
+.circle2{
+    width:150px;
+    height:150px;
+    bottom:-50px;
+    right:-40px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes slide{
+    from{
+        opacity:0;
+        transform:translateX(-20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(20px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+<div class="container">
+
+    <h1>✨ Mood Quote Generator</h1>
+
+    <div class="quote-box">
+
+        <p id="quote">
+            Select a mood to generate quotes
+        </p>
+
+        <h3 id="author"></h3>
+
+    </div>
+
+    <div class="mood-buttons">
+
+        <button class="happy"
+        onclick="setMood('happy')">
+        😊 Happy
+        </button>
+
+        <button class="sad"
+        onclick="setMood('sad')">
+        😔 Sad
+        </button>
+
+        <button class="motivational"
+        onclick="setMood('motivational')">
+        💪 Motivational
+        </button>
+
+        <button class="love"
+        onclick="setMood('love')">
+        ❤️ Love
+        </button>
+
+        <button class="random"
+        onclick="randomMood()">
+        🎲 Random
+        </button>
+
+    </div>
+
+    <div class="controls">
+
+        <button class="prev"
+        onclick="previousQuote()">
+        ⬅ Previous
+        </button>
+
+        <button class="next"
+        onclick="nextQuote()">
+        ➡ Next
+        </button>
+
+        <button class="copy"
+        onclick="copyQuote()">
+        📋 Copy
+        </button>
+
+        <button class="share"
+        onclick="shareQuote()">
+        🐦 Share
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const quotes = {
+
+happy:[
+{
+quote:"Happiness is a journey, not a destination.",
+author:"Ben Sweetland"
+},
+
+{
+quote:"Smile more and worry less.",
+author:"Unknown"
+},
+
+{
+quote:"Enjoy every moment of your life.",
+author:"Unknown"
+}
+],
+
+sad:[
+{
+quote:"Every storm runs out of rain.",
+author:"Maya Angelou"
+},
+
+{
+quote:"Healing takes time.",
+author:"Unknown"
+},
+
+{
+quote:"Tough times never last.",
+author:"Robert Schuller"
+}
+],
+
+motivational:[
+{
+quote:"Push yourself because no one else will do it for you.",
+author:"Unknown"
+},
+
+{
+quote:"Dream big and dare to fail.",
+author:"Norman Vaughan"
+},
+
+{
+quote:"Success starts with self-discipline.",
+author:"Unknown"
+}
+],
+
+love:[
+{
+quote:"Love never fails.",
+author:"Unknown"
+},
+
+{
+quote:"You are my today and all of my tomorrows.",
+author:"Leo Christopher"
+},
+
+{
+quote:"Love is composed of a single soul.",
+author:"Aristotle"
+}
+]
+
+};
+
+let currentMood = "happy";
+let currentIndex = 0;
+
+function displayQuote(){
+
+    let moodQuotes = quotes[currentMood];
+
+    document.getElementById("quote").innerText =
+    '"' + moodQuotes[currentIndex].quote + '"';
+
+    document.getElementById("author").innerText =
+    "- " + moodQuotes[currentIndex].author;
+}
+
+function setMood(mood){
+
+    currentMood = mood;
+    currentIndex = 0;
+
+    changeBackground(mood);
+
+    displayQuote();
+}
+
+function nextQuote(){
+
+    let moodQuotes = quotes[currentMood];
+
+    currentIndex++;
+
+    if(currentIndex >= moodQuotes.length){
+        currentIndex = 0;
+    }
+
+    displayQuote();
+}
+
+function previousQuote(){
+
+    let moodQuotes = quotes[currentMood];
+
+    currentIndex--;
+
+    if(currentIndex < 0){
+        currentIndex = moodQuotes.length - 1;
+    }
+
+    displayQuote();
+}
+
+function randomMood(){
+
+    let moods = Object.keys(quotes);
+
+    currentMood =
+    moods[Math.floor(Math.random() * moods.length)];
+
+    currentIndex =
+    Math.floor(Math.random() * quotes[currentMood].length);
+
+    changeBackground(currentMood);
+
+    displayQuote();
+}
+
+function copyQuote(){
+
+    let text =
+    document.getElementById("quote").innerText
+    + " " +
+    document.getElementById("author").innerText;
+
+    navigator.clipboard.writeText(text);
+
+    alert("Quote Copied!");
+}
+
+function shareQuote(){
+
+    let quote =
+    document.getElementById("quote").innerText;
+
+    let author =
+    document.getElementById("author").innerText;
+
+    let url =
+    `https://twitter.com/intent/tweet?text=${quote} ${author}`;
+
+    window.open(url,"_blank");
+}
+
+function changeBackground(mood){
+
+    if(mood === "happy"){
+        document.body.style.background =
+        "linear-gradient(135deg,#f6d365,#fda085)";
+    }
+
+    else if(mood === "sad"){
+        document.body.style.background =
+        "linear-gradient(135deg,#4facfe,#00f2fe)";
+    }
+
+    else if(mood === "motivational"){
+        document.body.style.background =
+        "linear-gradient(135deg,#43e97b,#38f9d7)";
+    }
+
+    else if(mood === "love"){
+        document.body.style.background =
+        "linear-gradient(135deg,#ff758c,#ff7eb3)";
+    }
+}
+
+setMood("happy");
+
+</script>
+
+</body>
+</html>
